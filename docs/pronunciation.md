@@ -65,10 +65,14 @@ aloud. A word is only treated as English when its spelling could be English
 
 ### IT and security terms
 
-2443 readings for the words of security alerts and IT tickets: products, abbreviations,
+2448 readings for the words of security alerts and IT tickets: products, abbreviations,
 system and process names, attack tools and threat groups, and the English terms Turkish
 SOC and IT teams keep. Two common readings are noted in the pull request that added them;
 the other one can be set through `Hints::lexicon`.
+
+Plain Turkish wins: an English term spelled like an everyday Turkish word or form (*file*,
+*golden*, *profile*, *vade*) is left out. Digits are read in Turkish (sha256, regsvr32),
+except where the name itself is said in English (Rapid7, EC2, Log4j).
 
 #### Vendors, products and cloud services
 
@@ -511,7 +515,6 @@ the other one can be set through `Hints::lexicon`.
 | kubectl | kyub kontrol |
 | kyocera | kiyosera |
 | lacework | leyk vörk |
-| lake | leyk |
 | langflow | lang flo |
 | lastpass | last pas |
 | librenms | libre en em es |
@@ -571,7 +574,6 @@ the other one can be set through `Hints::lexicon`.
 | minio | minio |
 | mitsubishi | mitsubişi |
 | mlflow | em el flo |
-| mobile | mobayl |
 | modsecurity | mod sikyuriti |
 | mongodb | mongo di bi |
 | moodle | mudıl |
@@ -776,7 +778,6 @@ the other one can be set through `Hints::lexicon`.
 | security | sikyuriti |
 | securonix | sikyuroniks |
 | sendmail | send meyl |
-| sense | sens |
 | sensor | sensır |
 | sentinel | sentinıl |
 | sentinelone | sentinıl van |
@@ -995,12 +996,11 @@ the other one can be set through `Hints::lexicon`.
 | dhcpv6 | di eyç si pi vi altı |
 | doh | di o eyç |
 | fido2 | fido iki |
-| gb/s | gigabayt bölü saniye |
+| gb/s | gigabit bölü saniye |
 | gbit/s | gigabit bölü saniye |
 | gbps | gigabit bölü saniye |
 | geoip | ciyo ay pi |
 | ghz | gigahertz |
-| gib | gigabayt |
 | grpc | ci ar pi si |
 | hz | hertz |
 | i/o | ay o |
@@ -1017,9 +1017,9 @@ the other one can be set through `Hints::lexicon`.
 | ipv6 | ay pi vi altı |
 | iscsi | ay eskazi |
 | iso/iec | iso ay i si |
+| kb/s | kilobit bölü saniye |
 | kbps | kilobit bölü saniye |
 | khz | kilohertz |
-| kib | kilobayt |
 | kva | kilovolt amper |
 | kw | kilovat |
 | kwh | kilovat saat |
@@ -1029,13 +1029,12 @@ the other one can be set through `Hints::lexicon`.
 | l3 | el üç |
 | l4 | el dört |
 | l7 | el yedi |
-| mb/s | megabayt bölü saniye |
+| mb/s | megabit bölü saniye |
 | mbit/s | megabit bölü saniye |
 | mbps | megabit bölü saniye |
 | md5 | em di beş |
 | mdns | em di en es |
 | mhz | megahertz |
-| mib | megabayt |
 | mitm | em ay ti em |
 | nis2 | nis iki |
 | nvme | en vi em i |
@@ -1075,7 +1074,6 @@ the other one can be set through `Hints::lexicon`.
 | sslv3 | es es el vi üç |
 | syslog | sislog |
 | tbps | terabit bölü saniye |
-| tib | terabayt |
 | ttps | ti ti pi ler |
 | tubitak | tübitak |
 | upnp | yu pi en pi |
@@ -1256,7 +1254,7 @@ the other one can be set through `Hints::lexicon`.
 | installutil | install yutil |
 | interactive | interaktiv |
 | iokit | ay o kit |
-| ip6tables | ay pi sıks teybıls |
+| ip6tables | ay pi altı teybıls |
 | ipconfig | ay pi konfig |
 | iptables | ay pi teybıls |
 | item | aytım |
@@ -1367,7 +1365,6 @@ the other one can be set through `Hints::lexicon`.
 | prefetch | pri feç |
 | procdump | pros damp |
 | procmon | pros mon |
-| profile | profayl |
 | promiscuous | promiskuıs |
 | ps | pi es |
 | ps1 | pi es bir |
@@ -2151,7 +2148,6 @@ the other one can be set through `Hints::lexicon`.
 | false | fols |
 | fatigue | fatig |
 | feed | fid |
-| file | fayl |
 | fileless | faylles |
 | filename | faylneym |
 | files | fayls |
@@ -2165,7 +2161,6 @@ the other one can be set through `Hints::lexicon`.
 | forgery | forcıri |
 | fraud | frod |
 | fuzzing | fazing |
-| golden | goldın |
 | guessing | gesing |
 | hacked | hekt |
 | hacker | hekır |
@@ -2305,7 +2300,6 @@ the other one can be set through `Hints::lexicon`.
 | request | rikuest |
 | resource | risors |
 | response | rispans |
-| restore | ristor |
 | reverse | rivörs |
 | rogue | rog |
 | rollback | rolbek |
@@ -2326,7 +2320,6 @@ the other one can be set through `Hints::lexicon`.
 | shell | şel |
 | shellcode | şelkod |
 | shutdown | şatdaun |
-| side | sayd |
 | sideloading | saydloding |
 | silver | silvır |
 | sinkhole | sinkhol |
@@ -2401,7 +2394,10 @@ the other one can be set through `Hints::lexicon`.
 | worm | vörm |
 | zero | ziro |
 
-#### Acronyms with their own reading
+#### Acronyms and units with their own reading
+
+Matched with case and checked first, so `MB/s` reads as bytes while `Mb/s` keeps the
+case-free reading above (bits), and `MAN` (the network or the company) is not the English *man*.
 
 | Written | Said |
 |---|---|
@@ -2413,6 +2409,7 @@ the other one can be set through `Hints::lexicon`.
 | BIOS | bios |
 | BITS | bits |
 | BOOTP | but pi |
+| Bps | bayt bölü saniye |
 | CASB | kasbi |
 | CERT | sert |
 | CIDR | sayder |
@@ -2437,6 +2434,10 @@ the other one can be set through `Hints::lexicon`.
 | FIN | fin |
 | FIPS | fips |
 | GB | gigabayt |
+| GB/s | gigabayt bölü saniye |
+| GBps | gigabayt bölü saniye |
+| GIB | ge i be |
+| GiB | gigabayt |
 | HIPAA | hipa |
 | IDOR | aydor |
 | IPAM | ay pam |
@@ -2444,10 +2445,19 @@ the other one can be set through `Hints::lexicon`.
 | ITIL | itil |
 | JSON | ceyson |
 | KB | kilobayt |
+| KB/s | kilobayt bölü saniye |
+| kB/s | kilobayt bölü saniye |
+| KBps | kilobayt bölü saniye |
+| kBps | kilobayt bölü saniye |
+| KiB | kilobayt |
 | LDAP | el dap |
 | LDAPS | el dap es |
 | MAC | mek |
+| MAN | man |
 | MB | megabayt |
+| MB/s | megabayt bölü saniye |
+| MBps | megabayt bölü saniye |
+| MiB | megabayt |
 | MIME | mayım |
 | MISP | misp |
 | MITRE | mitre |
@@ -2498,6 +2508,8 @@ the other one can be set through `Hints::lexicon`.
 | SYSVOL | sis vol |
 | TAXII | taksi |
 | TB | terabayt |
+| TBps | terabayt bölü saniye |
+| TiB | terabayt |
 | TIBCO | tibko |
 | TTNET | te te net |
 | VIP | vip |

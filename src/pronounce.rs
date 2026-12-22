@@ -490,7 +490,6 @@ const DEFAULT_LEXICON: &[(&str, &str)] = &[
     ("kubectl", "kyub kontrol"),
     ("kyocera", "kiyosera"),
     ("lacework", "leyk vörk"),
-    ("lake", "leyk"),
     ("langflow", "lang flo"),
     ("lastpass", "last pas"),
     ("librenms", "libre en em es"),
@@ -550,7 +549,6 @@ const DEFAULT_LEXICON: &[(&str, &str)] = &[
     ("minio", "minio"),
     ("mitsubishi", "mitsubişi"),
     ("mlflow", "em el flo"),
-    ("mobile", "mobayl"),
     ("modsecurity", "mod sikyuriti"),
     ("mongodb", "mongo di bi"),
     ("moodle", "mudıl"),
@@ -755,7 +753,6 @@ const DEFAULT_LEXICON: &[(&str, &str)] = &[
     ("security", "sikyuriti"),
     ("securonix", "sikyuroniks"),
     ("sendmail", "send meyl"),
-    ("sense", "sens"),
     ("sensor", "sensır"),
     ("sentinel", "sentinıl"),
     ("sentinelone", "sentinıl van"),
@@ -970,12 +967,11 @@ const DEFAULT_LEXICON: &[(&str, &str)] = &[
     ("dhcpv6", "di eyç si pi vi altı"),
     ("doh", "di o eyç"),
     ("fido2", "fido iki"),
-    ("gb/s", "gigabayt bölü saniye"),
+    ("gb/s", "gigabit bölü saniye"),
     ("gbit/s", "gigabit bölü saniye"),
     ("gbps", "gigabit bölü saniye"),
     ("geoip", "ciyo ay pi"),
     ("ghz", "gigahertz"),
-    ("gib", "gigabayt"),
     ("grpc", "ci ar pi si"),
     ("hz", "hertz"),
     ("i/o", "ay o"),
@@ -992,9 +988,9 @@ const DEFAULT_LEXICON: &[(&str, &str)] = &[
     ("ipv6", "ay pi vi altı"),
     ("iscsi", "ay eskazi"),
     ("iso/iec", "iso ay i si"),
+    ("kb/s", "kilobit bölü saniye"),
     ("kbps", "kilobit bölü saniye"),
     ("khz", "kilohertz"),
-    ("kib", "kilobayt"),
     ("kva", "kilovolt amper"),
     ("kw", "kilovat"),
     ("kwh", "kilovat saat"),
@@ -1004,13 +1000,12 @@ const DEFAULT_LEXICON: &[(&str, &str)] = &[
     ("l3", "el üç"),
     ("l4", "el dört"),
     ("l7", "el yedi"),
-    ("mb/s", "megabayt bölü saniye"),
+    ("mb/s", "megabit bölü saniye"),
     ("mbit/s", "megabit bölü saniye"),
     ("mbps", "megabit bölü saniye"),
     ("md5", "em di beş"),
     ("mdns", "em di en es"),
     ("mhz", "megahertz"),
-    ("mib", "megabayt"),
     ("mitm", "em ay ti em"),
     ("nis2", "nis iki"),
     ("nvme", "en vi em i"),
@@ -1050,7 +1045,6 @@ const DEFAULT_LEXICON: &[(&str, &str)] = &[
     ("sslv3", "es es el vi üç"),
     ("syslog", "sislog"),
     ("tbps", "terabit bölü saniye"),
-    ("tib", "terabayt"),
     ("ttps", "ti ti pi ler"),
     ("tubitak", "tübitak"),
     ("upnp", "yu pi en pi"),
@@ -1227,7 +1221,7 @@ const DEFAULT_LEXICON: &[(&str, &str)] = &[
     ("installutil", "install yutil"),
     ("interactive", "interaktiv"),
     ("iokit", "ay o kit"),
-    ("ip6tables", "ay pi sıks teybıls"),
+    ("ip6tables", "ay pi altı teybıls"),
     ("ipconfig", "ay pi konfig"),
     ("iptables", "ay pi teybıls"),
     ("item", "aytım"),
@@ -1338,7 +1332,6 @@ const DEFAULT_LEXICON: &[(&str, &str)] = &[
     ("prefetch", "pri feç"),
     ("procdump", "pros damp"),
     ("procmon", "pros mon"),
-    ("profile", "profayl"),
     ("promiscuous", "promiskuıs"),
     ("ps", "pi es"),
     ("ps1", "pi es bir"),
@@ -2114,7 +2107,6 @@ const DEFAULT_LEXICON: &[(&str, &str)] = &[
     ("false", "fols"),
     ("fatigue", "fatig"),
     ("feed", "fid"),
-    ("file", "fayl"),
     ("fileless", "faylles"),
     ("filename", "faylneym"),
     ("files", "fayls"),
@@ -2128,7 +2120,6 @@ const DEFAULT_LEXICON: &[(&str, &str)] = &[
     ("forgery", "forcıri"),
     ("fraud", "frod"),
     ("fuzzing", "fazing"),
-    ("golden", "goldın"),
     ("guessing", "gesing"),
     ("hacked", "hekt"),
     ("hacker", "hekır"),
@@ -2268,7 +2259,6 @@ const DEFAULT_LEXICON: &[(&str, &str)] = &[
     ("request", "rikuest"),
     ("resource", "risors"),
     ("response", "rispans"),
-    ("restore", "ristor"),
     ("reverse", "rivörs"),
     ("rogue", "rog"),
     ("rollback", "rolbek"),
@@ -2289,7 +2279,6 @@ const DEFAULT_LEXICON: &[(&str, &str)] = &[
     ("shell", "şel"),
     ("shellcode", "şelkod"),
     ("shutdown", "şatdaun"),
-    ("side", "sayd"),
     ("sideloading", "saydloding"),
     ("silver", "silvır"),
     ("sinkhole", "sinkhol"),
@@ -2365,7 +2354,9 @@ const DEFAULT_LEXICON: &[(&str, &str)] = &[
     ("zero", "ziro"),
 ];
 
-/// Acronyms with a reading that is neither letter-by-letter rule (case-sensitive).
+/// Acronyms with a reading that is neither letter-by-letter rule, and units whose
+/// case changes the meaning (MB/s is bytes, Mb/s bits). Case-sensitive; checked
+/// before [`DEFAULT_LEXICON`].
 const ACRONYM_LEXICON: &[(&str, &str)] = &[
     ("SQL", "si ku el"),
     ("ABAC", "ey bek"),
@@ -2376,6 +2367,7 @@ const ACRONYM_LEXICON: &[(&str, &str)] = &[
     ("BIOS", "bios"),
     ("BITS", "bits"),
     ("BOOTP", "but pi"),
+    ("Bps", "bayt bölü saniye"),
     ("CASB", "kasbi"),
     ("CERT", "sert"),
     ("CIDR", "sayder"),
@@ -2400,6 +2392,10 @@ const ACRONYM_LEXICON: &[(&str, &str)] = &[
     ("FIN", "fin"),
     ("FIPS", "fips"),
     ("GB", "gigabayt"),
+    ("GB/s", "gigabayt bölü saniye"),
+    ("GBps", "gigabayt bölü saniye"),
+    ("GIB", "ge i be"),
+    ("GiB", "gigabayt"),
     ("HIPAA", "hipa"),
     ("IDOR", "aydor"),
     ("IPAM", "ay pam"),
@@ -2407,10 +2403,19 @@ const ACRONYM_LEXICON: &[(&str, &str)] = &[
     ("ITIL", "itil"),
     ("JSON", "ceyson"),
     ("KB", "kilobayt"),
+    ("KB/s", "kilobayt bölü saniye"),
+    ("kB/s", "kilobayt bölü saniye"),
+    ("KBps", "kilobayt bölü saniye"),
+    ("kBps", "kilobayt bölü saniye"),
+    ("KiB", "kilobayt"),
     ("LDAP", "el dap"),
     ("LDAPS", "el dap es"),
     ("MAC", "mek"),
+    ("MAN", "man"),
     ("MB", "megabayt"),
+    ("MB/s", "megabayt bölü saniye"),
+    ("MBps", "megabayt bölü saniye"),
+    ("MiB", "megabayt"),
     ("MIME", "mayım"),
     ("MISP", "misp"),
     ("MITRE", "mitre"),
@@ -2461,6 +2466,8 @@ const ACRONYM_LEXICON: &[(&str, &str)] = &[
     ("SYSVOL", "sis vol"),
     ("TAXII", "taksi"),
     ("TB", "terabayt"),
+    ("TBps", "terabayt bölü saniye"),
+    ("TiB", "terabayt"),
     ("TIBCO", "tibko"),
     ("TTNET", "te te net"),
     ("VIP", "vip"),
@@ -2858,7 +2865,7 @@ mod tests {
 
     #[test]
     fn lists_are_consistent() {
-        let mut seen = HashSet::new();
+        let mut words = HashMap::new();
         for (term, reading) in DEFAULT_LEXICON {
             assert_eq!(*term, term.to_lowercase(), "{term}: keys are lowercase");
             assert_eq!(
@@ -2866,20 +2873,38 @@ mod tests {
                 reading.to_lowercase(),
                 "{term}: readings are lowercase"
             );
-            assert!(seen.insert(term.to_string()), "{term} is listed twice");
+            let repeated = words.insert(term.to_string(), *reading).is_some();
+            assert!(!repeated, "{term} is listed twice");
         }
-        let acronyms = ACRONYM_LEXICON
-            .iter()
-            .map(|(t, _)| *t)
-            .chain(TURKISH_ACRONYMS.iter().copied())
-            .chain(WORD_ACRONYMS.iter().copied());
-        for term in acronyms {
+        let mut seen = HashSet::new();
+        for (term, reading) in ACRONYM_LEXICON {
+            // Units keep their case: MB/s is bytes, Mb/s bits.
+            if !reading.contains("bayt") {
+                assert_eq!(
+                    *term,
+                    term.to_uppercase(),
+                    "{term}: acronyms are in capitals"
+                );
+            }
+            assert!(seen.insert(*term), "{term} is listed twice");
+            // The same letters in both lists only make sense with two readings (MAN, man).
+            assert_ne!(
+                words.get(&term.to_lowercase()),
+                Some(reading),
+                "{term} is listed twice"
+            );
+        }
+        for term in TURKISH_ACRONYMS.iter().chain(WORD_ACRONYMS) {
             assert_eq!(
-                term,
+                *term,
                 term.to_uppercase(),
                 "{term}: acronyms are in capitals"
             );
-            assert!(seen.insert(term.to_lowercase()), "{term} is listed twice");
+            assert!(seen.insert(*term), "{term} is listed twice");
+            assert!(
+                !words.contains_key(&term.to_lowercase()),
+                "{term} is listed twice"
+            );
         }
     }
 
@@ -3053,6 +3078,37 @@ mod tests {
     }
 
     #[test]
+    fn unit_case_tells_bits_from_bytes() {
+        assert_eq!(p("100 Mb/s hat"), "100 megabit bölü saniye hat");
+        assert_eq!(p("disk 200 MB/s"), "disk 200 megabayt bölü saniye");
+        assert_eq!(
+            p("10 Gbps ve 1 GBps"),
+            "10 gigabit bölü saniye ve 1 gigabayt bölü saniye"
+        );
+        assert_eq!(
+            p("64 bps, 64 Bps"),
+            "64 bit bölü saniye, 64 bayt bölü saniye"
+        );
+        assert_eq!(p("16 GiB bellek"), "16 gigabayt bellek");
+        // In capitals these are not units: Gelir İdaresi, an SNMP MIB.
+        assert_eq!(p("GIB'den gelen e-posta"), "ge i beden gelen e-posta");
+        assert_eq!(p("SNMP MIB dosyası"), "es en em pi em ay bi dosyası");
+        assert_eq!(p("MAN ağı"), "man ağı");
+    }
+
+    #[test]
+    fn digits_are_turkish_unless_the_name_is_said_in_english() {
+        assert_eq!(
+            p("ip6tables ve IPv6"),
+            "ay pi altı teybıls ve ay pi vi altı"
+        );
+        assert_eq!(
+            p("Rapid7, EC2 ve Log4j"),
+            "repid seven, i si tu ve log for cey"
+        );
+    }
+
+    #[test]
     fn every_listed_term_reads_as_listed() {
         for (term, reading) in DEFAULT_LEXICON.iter().chain(ACRONYM_LEXICON) {
             assert_eq!(p(term), *reading, "{term}");
@@ -3068,6 +3124,15 @@ mod tests {
         assert_eq!(p("para transferi ve baron"), "para transferi ve baron");
         assert_eq!(p("olayın faili ve and"), "olayın faili ve and");
         assert_eq!(p("Of, vade tarihi geçti"), "Of, vade tarihi geçti");
+        for text in [
+            "ilk golden sonra",
+            "profile girip mobile geçti",
+            "file çorap, lake dolap",
+            "sense Side yolunda kaldın",
+            "bina restore edildi",
+        ] {
+            assert_eq!(p(text), text);
+        }
         assert_eq!(p("fail"), "fail");
     }
 }
