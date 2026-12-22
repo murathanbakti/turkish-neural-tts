@@ -65,7 +65,7 @@ aloud. A word is only treated as English when its spelling could be English
 
 ### IT and security terms
 
-2445 readings for the words of security alerts and IT tickets: products, abbreviations,
+2443 readings for the words of security alerts and IT tickets: products, abbreviations,
 system and process names, attack tools and threat groups, and the English terms Turkish
 SOC and IT teams keep. Two common readings are noted in the pull request that added them;
 the other one can be set through `Hints::lexicon`.
@@ -900,7 +900,6 @@ the other one can be set through `Hints::lexicon`.
 | unrar | an rar |
 | untangle | an tengıl |
 | utorrent | yu torent |
-| vade | veyd |
 | vagrant | veygrınt |
 | varnish | varniş |
 | vault | volt |
@@ -2264,7 +2263,6 @@ the other one can be set through `Hints::lexicon`.
 | node | nod |
 | obfuscated | obfaskeytıd |
 | obfuscation | obfaskeyşın |
-| of | ov |
 | off | of |
 | out | aut |
 | outage | autic |

@@ -879,7 +879,6 @@ const DEFAULT_LEXICON: &[(&str, &str)] = &[
     ("unrar", "an rar"),
     ("untangle", "an tengıl"),
     ("utorrent", "yu torent"),
-    ("vade", "veyd"),
     ("vagrant", "veygrınt"),
     ("varnish", "varniş"),
     ("vault", "volt"),
@@ -2227,7 +2226,6 @@ const DEFAULT_LEXICON: &[(&str, &str)] = &[
     ("node", "nod"),
     ("obfuscated", "obfaskeytıd"),
     ("obfuscation", "obfaskeyşın"),
-    ("of", "ov"),
     ("off", "of"),
     ("out", "aut"),
     ("outage", "autic"),
@@ -3069,6 +3067,7 @@ mod tests {
         );
         assert_eq!(p("para transferi ve baron"), "para transferi ve baron");
         assert_eq!(p("olayın faili ve and"), "olayın faili ve and");
+        assert_eq!(p("Of, vade tarihi geçti"), "Of, vade tarihi geçti");
         assert_eq!(p("fail"), "fail");
     }
 }
